@@ -26,7 +26,7 @@ player.on(AudioPlayerStatus.Idle, () => { queue.shift(); playNext(null); });
 player.on('error', () => { queue.shift(); playNext(null); });
 
 client.once('ready', async () => {
-  console.log(`Bot online: ${client.user.tag}`);  const ch = client.channels.cache.get('1584983956619534427');
+const ch = client.channels.cache.get('1584983956619534427');  console.log(`Bot online: ${client.user.tag}`);  const ch = client.channels.cache.get('1584983956619534427');
   if (ch) {
     connection = joinVoiceChannel({
       channelId: '1584983956619534427',
