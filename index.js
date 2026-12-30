@@ -26,7 +26,16 @@ player.on(AudioPlayerStatus.Idle, () => { queue.shift(); playNext(null); });
 player.on('error', () => { queue.shift(); playNext(null); });
 
 client.once('ready', async () => {
-  console.log(`Bot online: ${client.user.tag}`);
+  console.log(`Bot online: ${client.user.tag}`);  const ch = client.channels.cache.get('1584983956619534427');
+  if (ch) {
+    connection = joinVoiceChannel({
+      channelId: '1584983956619534427',
+      guildId: '1580340403444654083',
+      adapterCreator: ch.guild.voiceAdapterCreator,
+      selfDeaf: true,
+    });
+    connection.subscribe(player);
+  }
   const commands = [
     new SlashCommandBuilder().setName('play').setDescription('Phát nhạc YouTube').addStringOption(o => o.setName('bai').setDescription('Tên bài hoặc link YouTube').setRequired(true)),
     new SlashCommandBuilder().setName('skip').setDescription('Bỏ qua bài hiện tại'),
