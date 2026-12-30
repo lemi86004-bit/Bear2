@@ -80,5 +80,18 @@ client.on('interactionCreate', async interaction => {
     await interaction.reply(`🎵 **Hàng đợi:**\n${list}`);
   }
 });
-
+client.on('voiceStateUpdate', (oldState, newState) => {
+  if (oldState.member.id === client.user.id && !newState.channelId) {
+    const ch2 = client.channels.cache.get('1584983956619534427');
+    if (ch2) {
+      connection = joinVoiceChannel({
+        channelId: '1584983956619534427',
+        guildId: '1580340403444654083',
+        adapterCreator: ch2.guild.voiceAdapterCreator,
+        selfDeaf: true,
+      });
+      connection.subscribe(player);
+    }
+  }
+});
 client.login(process.env.DISCORD_TOKEN);
